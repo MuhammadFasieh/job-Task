@@ -1,0 +1,10 @@
+services:
+  cert-generator:
+    build:
+      context: .
+      dockerfile: Dockerfile.cert-gen
+    volumes:
+      # Mount output directory to copy certificates to host
+      - ./backend/certs:/certs
+    # Container exits after generating certificates
+    restart: "no"

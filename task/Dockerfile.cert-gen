@@ -1,0 +1,18 @@
+# Dockerfile for Certificate Generation
+# This ensures certificates are generated in an isolated environment
+# simulating a separate CA that signs certificates for the server
+
+FROM alpine:latest
+
+# Install OpenSSL
+RUN apk add --no-cache openssl
+
+# Create working directory
+WORKDIR /certs
+
+# Copy certificate generation script
+COPY generate-certs-in-docker.sh /generate-certs.sh
+RUN chmod +x /generate-certs.sh
+
+# Set entrypoint
+ENTRYPOINT ["/generate-certs.sh"]
